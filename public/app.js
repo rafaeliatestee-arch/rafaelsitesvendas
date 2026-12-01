@@ -2,7 +2,7 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const phone='5594996621746',wa=s=>'https://wa.me/'+phone+'?text='+encodeURIComponent(s);
+const phone=document.body.dataset.phone||'5594996621746',wa=s=>'https://wa.me/'+phone+'?text='+encodeURIComponent(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const menu=$('.menutoggle'), nav=$('#navlinks');
 if(menu&&nav){const close=()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open')};menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!e.target.closest('.nav'))close()});}
